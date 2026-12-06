@@ -1,5 +1,5 @@
 // Products and checkout for the demo shop.
-// The pricing service address now comes from the PRICES_URL environment variable.
+// The pricing service address comes from the PRICE_API_URL environment variable.
 
 export type Product = { id: string; name: string; priceAud: number };
 
@@ -11,7 +11,7 @@ export const PRODUCTS: Product[] = [
 
 /** The pricing service address. Throws "Invalid URL" if the variable is missing. */
 function pricingServiceUrl(): URL {
-  return new URL(process.env.PRICES_URL as string);
+  return new URL(process.env.PRICE_API_URL as string);
 }
 
 export function getCheckout() {
